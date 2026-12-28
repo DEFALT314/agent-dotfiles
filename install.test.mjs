@@ -35,7 +35,8 @@ function setup(list = LIST) {
     const [cli, , action, ...rest] = process.argv.slice(2)
     if (action === 'uninstall') { fs.appendFileSync(${JSON.stringify(file('log'))}, [cli, ...rest].join(' ') + '\\n'); console.log('done') }
     else console.log(JSON.stringify(cli === 'claude'
-      ? [{ id: 'junk@market', scope: 'user' }, { id: 'team@market', scope: 'project' }]
+      ? [{ id: 'junk@market', scope: 'user' }, { id: 'team@market', scope: 'project' },
+         { id: 'part@builtin', scope: 'user' }, { id: 'grilling@skills-dir', scope: 'user' }]
       : [{ name: 'junk', source: 'installed' }, { name: 'base', source: 'builtin' }]))
   `)
   for (const cli of ['claude', 'copilot']) {

@@ -1,30 +1,25 @@
-<div align="center">
-
 # agent-dotfiles
 
 My agent skills in one text file, installed with one command. The same small
 set in Claude Code, GitHub Copilot, Codex, Cursor and Gemini CLI.
 
 [![CI](https://github.com/DEFALT314/agent-dotfiles/actions/workflows/ci.yml/badge.svg)](https://github.com/DEFALT314/agent-dotfiles/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-b4befe)](LICENSE)
-![Windows, macOS and Linux](https://img.shields.io/badge/Windows%20%7C%20macOS%20%7C%20Linux-89b4fa)
 
 ![The installer lists what is not on the list and asks before it clears it out](docs/demo.png)
-
-</div>
 
 ## Installation
 
 ```
-npx -y github:DEFALT314/agent-dotfiles
+npx -y --allow-git=root github:DEFALT314/agent-dotfiles
 ```
 
 The same line works in PowerShell, on macOS and on Linux. It needs
 [Node.js](https://nodejs.org) 22.20 or newer and Git. Run it again to update.
 
-## The list
+npm 12 blocks packages from Git by default. `--allow-git=root` lets this one
+through for this run and doesn't change your settings.
 
-Every skill is here because it solves one problem.
+## The list
 
 | Problem                                         | Skill                                    | From                                                                  |
 | ----------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------- |
@@ -39,17 +34,18 @@ Every skill is here because it solves one problem.
 | The agent writes more code than you asked for   | a set of rules, always on                | [ponytail](https://github.com/DietrichGebert/ponytail)                |
 | The UI is full of labels nobody needs           | one sentence, always on                  | [daily.dev](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/) |
 
-Skills with a `/` run only when you type them. The whole set adds about 700
-tokens to a session.
+Skills with a `/` run only when you type them. `/grill-with-docs` calls
+`grilling` and `domain-modeling`, so those two are installed as well. The whole
+set adds about 3.5 KB of text to a session.
 
-**Why so few?** More skills don't make an agent better. In
+The list is short on purpose. In
 [a test of 18 design skills on 1,100 pages](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/),
-11 of them did worse on Claude Opus 5.5 than the one sentence above.
+11 of them did worse on Claude Opus 5.5 than the one sentence in the last row.
 
 ## Make it yours
 
 Fork the repository, edit [`skills.txt`](skills.txt) and run
-`npx -y github:YOU/agent-dotfiles`. Nothing else needs to change.
+`npx -y --allow-git=root github:YOU/agent-dotfiles`. Nothing else needs to change.
 
 ```
 # A bug is strange or keeps coming back
@@ -68,22 +64,22 @@ mattpocock/skills    diagnosing-bugs /handoff
 1. Downloads the whole list to a temporary folder. If one skill is missing, it
    stops there and nothing changes.
 2. Shows the skills, Claude rules, Copilot instructions and plugins that are
-   not on the list, and asks what to do. **No** leaves them alone. **Yes** moves the files
-   to `~/skills-backup-<date>` and uninstalls the plugins. `--clean` answers
-   yes for you.
+   not on the list, and asks what to do. No leaves them alone. Yes moves the
+   files to `~/skills-backup-<date>` and uninstalls the plugins. `--clean`
+   answers yes for you.
 3. Copies the skills to `~/.claude/skills`, `~/.copilot/skills` and
    `~/.agents/skills`, the folder most other agents read.
 4. Writes the always-on rules to `~/.claude/rules/always-on.md` and to a marked
    block in `~/.copilot/copilot-instructions.md`.
 
-It never touches project folders, `CLAUDE.md`, hooks, MCP servers or skills
-synced from a claude.ai account.
+It never touches project folders, `CLAUDE.md`, hooks, MCP servers, plugins built
+into Claude Code or skills synced from a claude.ai account.
 
 ## Limitations
 
-- **Always-on rules** reach Claude Code and Copilot only.
-- **No pinned versions.** You get the latest version of every skill.
-- **Plugins added inside VS Code** have to be removed there: open Extensions
+- Always-on rules reach Claude Code and Copilot only.
+- Versions are not pinned. You get the latest version of every skill.
+- Plugins added inside VS Code have to be removed there: open Extensions
   and search for `@agentPlugins`.
 
 This is one list and a small script, not a package manager. If you need

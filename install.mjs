@@ -89,6 +89,7 @@ const others = [
 if (read(copilotRules).replace(block, '').trim()) others.push(copilotRules)
 const plugins = ['claude', 'copilot'].flatMap(cli => JSON.parse(run(`${cli} plugin list --json`) || '[]')
   .filter(plugin => plugin.scope === 'user' || plugin.source === 'installed')
+  .filter(plugin => !/@(builtin|skills-dir)$/.test(plugin.id)) // part of Claude Code, or a skill folder
   .map(plugin => `${cli} plugin uninstall ${plugin.id ? `${plugin.id} --keep-data` : plugin.name}`))
 
 if (others.length || plugins.length) {
