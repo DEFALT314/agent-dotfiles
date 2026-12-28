@@ -20,3 +20,5 @@ jobs:
         with:
           node-version: lts/*
       - run: npm test
+      # The README command, with the newest npm. setup-node ships an older one.
+      - run: npx -y npm@latest exec -y --allow-git=root github:${{ github.repository }}#${{ github.sha }}

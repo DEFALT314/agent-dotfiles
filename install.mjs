@@ -84,6 +84,7 @@ const keep = ['synced', ...skills.map(skill => path.basename(skill))]
 const others = [
   ...folders.flatMap(children).filter(file => !keep.includes(path.basename(file)) && !/[\\/]\.[^\\/]+$/.test(file)),
   ...children(path.dirname(claudeRules)).filter(file => file !== claudeRules),
+  ...children(path.join(home, '.claude', 'commands')),
   ...children(path.join(home, '.copilot', 'instructions')),
 ]
 if (read(copilotRules).replace(block, '').trim()) others.push(copilotRules)

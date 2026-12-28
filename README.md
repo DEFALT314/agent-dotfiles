@@ -64,10 +64,10 @@ mattpocock/skills    diagnosing-bugs /handoff
 
 1. Downloads the whole list to a temporary folder. If one skill is missing, it
    stops there and nothing changes.
-2. Shows the skills, Claude rules, Copilot instructions and plugins that are
-   not on the list, and asks what to do. No leaves them alone. Yes moves the
-   files to `~/skills-backup-<date>` and uninstalls the plugins. `--clean`
-   answers yes for you.
+2. Shows the skills, Claude commands and rules, Copilot instructions and plugins
+   that are not on the list, and asks what to do. No leaves them alone. Yes moves
+   the files to `~/skills-backup-<date>` and uninstalls the plugins. `--clean`
+   answers yes for you, so it also moves commands you wrote yourself.
 3. Copies the skills to `~/.claude/skills`, `~/.copilot/skills` and
    `~/.agents/skills`, the folder most other agents read.
 4. Writes the always-on rules to `~/.claude/rules/always-on.md` and to a marked

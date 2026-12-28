@@ -27,6 +27,7 @@ function setup(list = LIST) {
   write('home/.claude/skills/old/SKILL.md', 'old skill')
   write('home/.claude/skills/synced/mine/SKILL.md', 'from the claude.ai account')
   write('home/.claude/rules/mine.md', 'my rule')
+  write('home/.claude/commands/mine.md', 'my command')
   write('home/.copilot/copilot-instructions.md', 'My own instructions.\n')
 
   // The fake commands list one plugin each and log every uninstall.
@@ -66,6 +67,7 @@ test('installs the list and leaves everything else alone', () => {
   assert.match(pc.read('home/.claude/rules/always-on.md'), /Ponytail[\s\S]*Keep it short\.\n$/)
   assert.match(pc.read('home/.copilot/copilot-instructions.md'), /^My own instructions\.\n\n<!-- always-on -->[\s\S]*Keep it short\./)
   assert.equal(pc.read('home/.claude/rules/mine.md'), 'my rule')
+  assert.equal(pc.read('home/.claude/commands/mine.md'), 'my command')
   assert.equal(pc.read('log'), null)
 
   const before = pc.read('home/.copilot/copilot-instructions.md')
@@ -83,6 +85,8 @@ test('--clean moves the rest to a backup and uninstalls plugins', () => {
   assert.match(pc.read('home/.copilot/copilot-instructions.md'), /^<!-- always-on -->/)
   assert.deepEqual(pc.list('home/.claude/rules'), ['always-on.md'])
   assert.equal(pc.read(`home/${pc.backup()}/.claude/rules/mine.md`), 'my rule')
+  assert.deepEqual(pc.list('home/.claude/commands'), [])
+  assert.equal(pc.read(`home/${pc.backup()}/.claude/commands/mine.md`), 'my command')
   assert.equal(pc.read('log'), 'claude junk@market --keep-data\ncopilot junk\n')
 })
 
