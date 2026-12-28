@@ -1,0 +1,19 @@
+{
+  "name": "agent-dotfiles",
+  "version": "1.0.0",
+  "description": "My agent skills in one text file, installed with one command",
+  "license": "MIT",
+  "repository": "github:DEFALT314/agent-dotfiles",
+  "type": "module",
+  "bin": "install.mjs",
+  "files": [
+    "install.mjs",
+    "skills.txt"
+  ],
+  "engines": {
+    "node": ">=22.20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

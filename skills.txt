@@ -1,0 +1,35 @@
+# One line per source: a GitHub repository, then the skills to take from it.
+#
+#   name      the agent uses it when it fits
+#   /name     only when you type it, so it costs no tokens until then
+#   ! rule    always on: a sentence, or the URL of a Markdown file
+
+# You don't understand a piece of code
+backnotprop/pstack         /teach /how /why
+
+# You are about to build something bigger than a quick fix
+mattpocock/skills          /grill-with-docs grilling domain-modeling
+
+# The answer is in someone else's head: turns your questions into a form for them
+mattpocock/skills          /to-questionnaire
+
+# You are out of context or switching to another agent
+mattpocock/skills          /handoff
+
+# A bug is strange or keeps coming back
+mattpocock/skills          diagnosing-bugs
+
+# Something has to be checked in a real browser
+microsoft/playwright-cli   playwright-cli
+
+# A screen looks AI-generated
+heydamir/unslop            /unslop
+
+# A text sounds AI-generated (English only)
+blader/humanizer           /humanizer
+
+# Less code and fewer extras, from github.com/DietrichGebert/ponytail
+! https://raw.githubusercontent.com/DietrichGebert/ponytail/main/.github/copilot-instructions.md
+
+# Calmer UI, from daily.dev/blog/how-to-make-website-not-look-ai-generated
+! Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
