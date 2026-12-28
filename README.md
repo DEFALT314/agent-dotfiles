@@ -32,6 +32,7 @@ through for this run and doesn't change your settings.
 | A screen looks AI-generated                     | `/unslop`                                | [unslop](https://github.com/heydamir/unslop)                          |
 | A text sounds AI-generated (English only)       | `/humanizer`                             | [humanizer](https://github.com/blader/humanizer)                      |
 | The agent writes more code than you asked for   | a set of rules, always on                | [ponytail](https://github.com/DietrichGebert/ponytail)                |
+| Commits credit the agent as a co-author         | one sentence, always on                  | mine                                                                  |
 | The UI is full of labels nobody needs           | one sentence, always on                  | [daily.dev](https://daily.dev/blog/how-to-make-website-not-look-ai-generated/) |
 
 Skills with a `/` run only when you type them. `/grill-with-docs` calls

@@ -31,5 +31,8 @@ blader/humanizer           /humanizer
 # Less code and fewer extras, from github.com/DietrichGebert/ponytail
 ! https://raw.githubusercontent.com/DietrichGebert/ponytail/main/.github/copilot-instructions.md
 
+# Commits credit the agent as a co-author
+! Never add Co-Authored-By, session links or any other AI attribution to commits and pull requests.
+
 # Calmer UI, from daily.dev/blog/how-to-make-website-not-look-ai-generated
 ! Avoid unnecessary secondary labels and descriptions. Let the layout do the explaining.
